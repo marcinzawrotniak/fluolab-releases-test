@@ -9,9 +9,12 @@ To repozytorium zawiera **tylko gotowe programy** do pobrania – bez kodu źró
 | System | Plik |
 |---|---|
 | Windows (najprościej) | `FluoLab-windows-instalator.exe` |
-| Windows, wersja przenośna | `FluoLab-windows.zip` |
-| Windows z kartą NVIDIA (GPU) | `FluoLab-windows-cuda126.zip.001` + `.zip.002` |
+| Windows, wersja przenośna (bez instalacji) | `FluoLab-windows.zip` |
 | Mac z procesorem Apple (M1 i nowsze) | `FluoLab-macOS-AppleSilicon.dmg` |
+
+**Windows – biblioteki AI dobierane do komputera:** jeden program dla wszystkich komputerów. Przy pierwszym
+uruchomieniu FluoLab sprawdza kartę graficzną i pobiera wersję bibliotek AI, która będzie na nim działać
+najszybciej – z obsługą kart NVIDIA (od GTX 9xx do RTX 50) albo na procesor.
 
 **Zasady naukowe:** pomiary zawsze na surowych danych · plik oryginalny nigdy nie jest nadpisywany ·
 każda operacja trafia do dziennika (z parametrami, sumą SHA-256 plików i wersjami bibliotek).
@@ -85,11 +88,17 @@ kreator („Dalej”). Nie są potrzebne uprawnienia administratora. FluoLab poj
 Ustawienia → Aplikacje. Jeśli pojawi się „System Windows ochronił ten komputer”: **Więcej informacji** →
 **Uruchom mimo to**.
 
+**Biblioteki AI (dobierane do komputera):** przy pierwszym uruchomieniu FluoLab sprawdza kartę graficzną
+i proponuje pobranie bibliotek PyTorch, które będą na nim działać najszybciej – z obsługą karty NVIDIA
+(od GTX 9xx do RTX 50) albo wersję na procesor (ok. 120 MB). Wersja dla kart NVIDIA ma ok. 2–2,5 GB.
+Wystarczy kliknąć **Pobierz i zainstaluj**, a potem **Uruchom program ponownie**. Później: **Pomoc → Biblioteki AI
+i karta graficzna** – tam jest też diagnoza („czy AI liczy na karcie, a jeśli nie – dlaczego”) i instalacja
+z plików pobranych ręcznie (komputer bez internetu). Jeśli program podpowie aktualizację sterownika NVIDIA:
+nvidia.com/drivers.
+
 **Wersja przenośna (bez instalacji):**
 
-1. Pobierz **`FluoLab-windows.zip`** (działa na każdym komputerze).
-   Wersja `…-cuda126` jest tylko dla komputerów z kartą NVIDIA i składa się z dwóch plików
-   (`.zip.001` i `.zip.002`) – pobierz oba do jednego folderu i rozpakuj **pierwszy** programem 7-Zip.
+1. Pobierz **`FluoLab-windows.zip`**.
 2. Prawy przycisk na pobranym pliku → **Wyodrębnij wszystkie…** → np. do folderu Dokumenty.
 3. W rozpakowanym folderze `FluoLab` kliknij dwa razy **FluoLab.exe**.
 4. Jeśli pojawi się niebieskie okno „System Windows ochronił ten komputer”:
